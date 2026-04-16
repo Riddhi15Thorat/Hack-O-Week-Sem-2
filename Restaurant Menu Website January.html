@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice Haven | QR Restaurant Menu</title>
+  <style>
+    :root {
+      --bg: #fff8f1;
+      --card: #ffffff;
+      --primary: #d84315;
+      --primary-dark: #8d2a0c;
+      --accent: #ff8f00;
+      --brown: #4e342e;
+      --text: #2d1b14;
+      --muted: #7b5a4f;
+      --line: #f0d7c8;
+      --success: #2e7d32;
+      --shadow: 0 10px 25px rgba(141, 42, 12, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fff7ef 0%, #fff1e6 100%);
+      color: var(--text);
+      padding-bottom: 100px;
+    }
+
+    img { display: block; width: 100%; }
+    button, input, select, textarea { font: inherit; }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      background: transparent;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 248, 241, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(216, 67, 21, 0.08);
+      padding: 14px 16px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      color: white;
+      font-size: 22px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      line-height: 1.1;
+      color: var(--brown);
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .cart-btn {
+      position: relative;
+      border: none;
+      background: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-size: 22px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      border: 2px solid white;
+    }
+
+    .hero {
+      padding: 16px;
+    }
+
+    .hero-card {
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(135deg, #4e342e 0%, #8d2a0c 55%, #d84315 100%);
+      color: white;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -30px;
+      top: -30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quick-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* QR SECTION */
+    .qr-section {
+      padding: 0 16px 16px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(216, 67, 21, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .qr-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
+      background: #fff8f1;
+      border: 2px solid #f4d2c0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .qr-info h3 {
+      font-size: 1rem;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .qr-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 16px 12px;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      white-space: nowrap;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: white;
+      color: var(--brown);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+    }
+
+    .section {
+      padding: 6px 16px 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title h3 {
+      font-size: 1.05rem;
+      color: var(--brown);
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(216, 67, 21, 0.06);
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .food-image {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      background-color: #f8e6da;
+    }
+
+    .menu-content {
+      padding: 14px;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .menu-head h4 {
+      font-size: 1rem;
+      color: var(--brown);
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .menu-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff5ee;
+      border: 1px solid #ffe0cf;
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .qty-value {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .add-btn, .primary-btn {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 12px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .add-btn:active, .primary-btn:active { transform: scale(0.98); }
+
+    .order-type {
+      display: grid;
+      gap: 10px;
+    }
+
+    .order-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .order-option {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brown);
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+
+    .order-option.active {
+      border-color: var(--primary);
+      background: #fff5ee;
+      color: var(--primary);
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .input, .select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      outline: none;
+      background: #fffdfb;
+    }
+
+    .payment-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .payment-option {
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fff8f1;
+      text-align: center;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .payment-option.active {
+      border-color: var(--primary);
+      background: #fff1e6;
+      color: var(--primary);
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      display: none;
+    }
+
+    .cart-drawer.open { display: block; }
+
+    .cart-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: min(100%, 420px);
+      height: 100%;
+      background: #fffaf5;
+      border-radius: 24px 0 0 24px;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .cart-drawer.open .cart-panel { transform: translateX(0); }
+
+    .cart-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+      padding-right: 2px;
+    }
+
+    .cart-item {
+      background: white;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      display: grid;
+      gap: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-item-name { font-weight: 700; color: var(--brown); }
+    .cart-item-price { font-size: 0.86rem; color: var(--primary); font-weight: 700; }
+
+    .cart-item-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .remove-btn {
+      border: none;
+      background: #ffe9df;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-summary {
+      margin-top: 14px;
+      background: white;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .sum-row.total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+      width: min(calc(100% - 24px), 456px);
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .secondary-btn {
+      border: none;
+      border-radius: 16px;
+      background: #fff3ea;
+      color: var(--primary);
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(6px);
+    }
+
+    @media (min-width: 768px) {
+      body { padding-top: 12px; }
+      .app {
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 20px;
+        padding: 0 16px 120px;
+      }
+      .header, .hero, .qr-section, .category-tabs, .section { grid-column: 1; }
+      .checkout-sticky {
+        position: sticky;
+        top: 16px;
+        align-self: start;
+        grid-column: 2;
+        margin-top: 16px;
+      }
+      .bottom-bar { display: none; }
+      .cart-drawer { display: none !important; }
+      .desktop-cart { display: block !important; }
+    }
+
+    .desktop-cart { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-row">
+        <div class="brand">
+          <div class="logo">🍽️</div>
+          <div>
+            <h1>Spice Haven</h1>
+            <p>Scan • Order • Enjoy</p>
+          </div>
+        </div>
+        <button class="cart-btn" id="openCartBtn" aria-label="Open cart">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Welcome to Spice Haven</h2>
+        <p>Scan the QR, browse the menu, add items to cart, and place your order in seconds. Fast, simple, and mobile-friendly.</p>
+        <div class="quick-actions">
+          <span class="pill">🔥 Hot Deals</span>
+          <span class="pill">⚡ Fast Order</span>
+          <span class="pill">📱 QR Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QR SECTION VISIBLE -->
+    <section class="qr-section">
+      <div class="qr-card">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://spicehaven-menu-demo.com" alt="QR Code">
+        </div>
+        <div class="qr-info">
+          <h3>Scan QR to Order</h3>
+          <p>This menu is designed for QR-based ordering. Customers can scan, browse dishes, add to cart, and place orders instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="category-tabs" id="categoryTabs"></div>
+
+    <section class="section">
+      <div class="section-title">
+        <h3>Menu</h3>
+        <span id="itemCountLabel" style="font-size:.82rem;color:var(--muted);font-weight:700;">0 Items</span>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <aside class="checkout-sticky">
+      <section class="section desktop-cart">
+        <div class="section-title"><h3>Your Cart</h3></div>
+        <div class="form-card">
+          <div class="cart-items" id="desktopCartItems"></div>
+          <div class="cart-summary">
+            <div class="sum-row"><span>Subtotal</span><strong id="desktopSubtotal">₹0</strong></div>
+            <div class="sum-row"><span>Service Fee</span><strong id="desktopFee">₹0</strong></div>
+            <div class="sum-row total"><span>Total</span><strong id="desktopTotal">₹0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><h3>Order Type</h3></div>
+        <div class="form-card order-type">
+          <div class="order-options" id="orderOptions">
+            <button class="order-option active" data-type="dine-in">🍽️<br>Dine-in</button>
+            <button class="order-option" data-type="delivery">🏠<br>Delivery</button>
+            <button class="order-option" data-type="takeaway">🥡<br>Takeaway</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><h3>Checkout</h3></div>
+        <div class="form-card">
+          <div class="form-group">
+            <label for="customerName">Customer Name</label>
+            <input class="input" id="customerName" placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">Phone Number</label>
+            <input class="input" id="customerPhone" placeholder="Enter phone number" />
+          </div>
+
+          <div class="form-group" id="tableGroup">
+            <label for="tableNumber">Table Number</label>
+            <input class="input" id="tableNumber" placeholder="e.g. T-05" />
+          </div>
+
+          <div class="form-group hidden" id="addressGroup">
+            <label for="addressField">Delivery Address</label>
+            <textarea class="input" id="addressField" rows="3" placeholder="Enter delivery address"></textarea>
+          </div>
+
+          <div class="form-group hidden" id="pickupGroup">
+            <label for="pickupNote">Pickup Note</label>
+            <input class="input" id="pickupNote" placeholder="Pickup in 20 mins" />
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method</label>
+            <div class="payment-row" id="paymentOptions">
+              <button class="payment-option active" data-payment="Cash on Delivery">💵 COD</button>
+              <button class="payment-option" data-payment="UPI">📲 UPI</button>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="placeOrderBtn" style="width:100%;">Place Order</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- MOBILE CART DRAWER -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-panel">
+      <div class="cart-top">
+        <h3 style="color:var(--brown);">Your Cart</h3>
+        <button class="icon-btn" id="closeCartBtn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div class="sum-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+        <div class="sum-row"><span>Service Fee</span><strong id="serviceFee">₹0</strong></div>
+        <div class="sum-row total"><span>Total</span><strong id="total">₹0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <div class="bottom-bar">
+    <button class="secondary-btn" id="bottomCartBtn">🛒 Cart (<span id="bottomCartCount">0</span>)</button>
+    <button class="primary-btn" id="bottomCheckoutBtn">Checkout</button>
+  </div>
+
+  <div class="toast" id="toast">Item added to cart</div>
+
+  <script>
+    const menuData = [
+      {
+        id: 1,
+        category: 'Starters',
+        name: 'Paneer Tikka',
+        desc: 'Smoky grilled paneer cubes with spicy mint chutney.',
+        price: 220,
+        image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 2,
+        category: 'Starters',
+        name: 'Crispy Spring Rolls',
+        desc: 'Golden crunchy rolls stuffed with fresh veggies.',
+        price: 180,
+        image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 3,
+        category: 'Main Course',
+        name: 'Butter Chicken',
+        desc: 'Creamy tomato gravy with tender chicken pieces.',
+        price: 340,
+        image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 4,
+        category: 'Main Course',
+        name: 'Veg Biryani',
+        desc: 'Fragrant basmati rice layered with vegetables & spices.',
+        price: 260,
+        image: 'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 5,
+        category: 'Breads',
+        name: 'Garlic Naan',
+        desc: 'Soft tandoor naan topped with garlic and butter.',
+        price: 70,
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 6,
+        category: 'Breads',
+        name: 'Butter Roti',
+        desc: 'Fresh whole wheat roti finished with butter.',
+        price: 35,
+        image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 7,
+        category: 'Beverages',
+        name: 'Mango Lassi',
+        desc: 'Thick chilled yogurt drink blended with ripe mango.',
+        price: 120,
+        image: 'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 8,
+        category: 'Beverages',
+        name: 'Cold Coffee',
+        desc: 'Creamy café-style cold coffee with ice and foam.',
+        price: 140,
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const categories = ['All', ...new Set(menuData.map(item => item.category))];
+    let activeCategory = 'All';
+    let cart = [];
+    let tempQty = Object.fromEntries(menuData.map(item => [item.id, 1]));
+    let orderType = 'dine-in';
+    let paymentMethod = 'Cash on Delivery';
+
+    const menuGrid = document.getElementById('menuGrid');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const cartCount = document.getElementById('cartCount');
+    const bottomCartCount = document.getElementById('bottomCartCount');
+    const itemCountLabel = document.getElementById('itemCountLabel');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItems = document.getElementById('cartItems');
+    const desktopCartItems = document.getElementById('desktopCartItems');
+    const toast = document.getElementById('toast');
+
+    function renderTabs() {
+      categoryTabs.innerHTML = categories.map(cat => `
+        <button class="tab ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>
+      `).join('');
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const filtered = activeCategory === 'All'
+        ? menuData
+        : menuData.filter(item => item.category === activeCategory);
+
+      itemCountLabel.textContent = `${filtered.length} Items`;
+
+      menuGrid.innerHTML = filtered.map(item => `
+        <div class="menu-card">
+          <div class="food-image" style="background-image:url('${item.image}')"></div>
+          <div class="menu-content">
+            <div class="menu-head">
+              <div>
+                <h4>${item.name}</h4>
+                <div style="font-size:.72rem;color:var(--muted);font-weight:700;margin-top:3px;">${item.category}</div>
+              </div>
+              <div class="price">₹${item.price}</div>
+            </div>
+            <p class="desc">${item.desc}</p>
+            <div class="menu-actions">
+              <div class="qty-box">
+                <button class="qty-btn" onclick="changeTempQty(${item.id}, -1)">−</button>
+                <span class="qty-value" id="qty-${item.id}">${tempQty[item.id]}</span>
+                <button class="qty-btn" onclick="changeTempQty(${item.id}, 1)">+</button>
+              </div>
+              <button class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeTempQty(id, delta) {
+      tempQty[id] = Math.max(1, (tempQty[id] || 1) + delta);
+      const el = document.getElementById(`qty-${id}`);
+      if (el) el.textContent = tempQty[id];
+    }
+
+    function addToCart(id) {
+      const item = menuData.find(m => m.id === id);
+      const qty = tempQty[id] || 1;
+      const existing = cart.find(c => c.id === id);
+
+      if (existing) existing.qty += qty;
+      else cart.push({ ...item, qty });
+
+      tempQty[id] = 1;
+      renderMenu();
+      updateCart();
+      showToast(`${item.name} added to cart`);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      updateCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCart();
+    }
+
+    function getTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const fee = subtotal > 0 ? Math.round(subtotal * 0.05) : 0;
+      const total = subtotal + fee;
+      return { subtotal, fee, total };
+    }
+
+    function renderCartList(target) {
+      if (!cart.length) {
+        target.innerHTML = `<div class="empty-state">Your cart is empty.<br>Add delicious items from the menu 🍽️</div>`;
+        return;
+      }
+
+      target.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</div>
+            </div>
+            <div style="font-size:1.3rem;">🍴</div>
+          </div>
+          <div class="cart-item-actions">
+            <div class="qty-box">
+              <button class="qty-btn" onclick="updateCartQty(${item.id}, -1)">−</button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" onclick="updateCartQty(${item.id}, 1)">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCount.textContent = totalItems;
+      bottomCartCount.textContent = totalItems;
+
+      renderCartList(cartItems);
+      renderCartList(desktopCartItems);
+
+      const { subtotal, fee, total } = getTotals();
+
+      document.getElementById('subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('serviceFee').textContent = `₹${fee}`;
+      document.getElementById('total').textContent = `₹${total}`;
+
+      document.getElementById('desktopSubtotal').textContent = `₹${subtotal}`;
+      document.getElementById('desktopFee').textContent = `₹${fee}`;
+      document.getElementById('desktopTotal').textContent = `₹${total}`;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function openCart() {
+      cartDrawer.classList.add('open');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove('open');
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+
+      document.querySelectorAll('.order-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+
+      document.getElementById('tableGroup').classList.toggle('hidden', type !== 'dine-in');
+      document.getElementById('addressGroup').classList.toggle('hidden', type !== 'delivery');
+      document.getElementById('pickupGroup').classList.toggle('hidden', type !== 'takeaway');
+    }
+
+    function setPayment(method) {
+      paymentMethod = method;
+      document.querySelectorAll('.payment-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.payment === method);
+      });
+    }
+
+    function placeOrder() {
+      if (!cart.length) {
+        alert('Please add at least one item to cart.');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const table = document.getElementById('tableNumber').value.trim();
+      const address = document.getElementById('addressField').value.trim();
+
+      if (!name || !phone) {
+        alert('Please fill customer name and phone number.');
+        return;
+      }
+
+      if (orderType === 'dine-in' && !table) {
+        alert('Please enter table number for dine-in.');
+        return;
+      }
+
+      if (orderType === 'delivery' && !address) {
+        alert('Please enter delivery address.');
+        return;
+      }
+
+      const { subtotal, fee, total } = getTotals();
+      const summary = cart.map(item => `• ${item.name} x${item.qty} = ₹${item.price * item.qty}`).join('\n');
+
+      const locationInfo =
+        orderType === 'dine-in'
+          ? `Table: ${table}`
+          : orderType === 'delivery'
+          ? `Address: ${address}`
+          : 'Takeaway Order';
+
+      alert(
+        `✅ Order Placed Successfully!\n\n` +
+        `Restaurant: Spice Haven\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Order Type: ${orderType}\n` +
+        `${locationInfo}\n` +
+        `Payment: ${paymentMethod}\n\n` +
+        `Items:\n${summary}\n\n` +
+        `Subtotal: ₹${subtotal}\nService Fee: ₹${fee}\nTotal: ₹${total}`
+      );
+
+      cart = [];
+      updateCart();
+      closeCart();
+
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerPhone').value = '';
+      document.getElementById('tableNumber').value = '';
+      document.getElementById('addressField').value = '';
+      document.getElementById('pickupNote').value = '';
+
+      showToast('Order placed successfully!');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('bottomCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+
+    document.getElementById('bottomCheckoutBtn').addEventListener('click', () => {
+      const checkoutSection = document.querySelector('.checkout-sticky');
+      if (checkoutSection) {
+        checkoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.getElementById('placeOrderBtn').addEventListener('click', placeOrder);
+
+    cartDrawer.addEventListener('click', (e) => {
+      if (e.target === cartDrawer) closeCart();
+    });
+
+    document.getElementById('orderOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('.order-option');
+      if (!btn) return;
+      setOrderType(btn.dataset.type);
+    });
+
+    document.getElementById('paymentOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('.payment-option');
+      if (!btn) return;
+      setPayment(btn.dataset.payment);
+    });
+
+    renderTabs();
+    renderMenu();
+    updateCart();
+    setOrderType('dine-in');
+  </script>
+</body>
+</html>

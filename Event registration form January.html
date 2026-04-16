@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Fest Event Registration Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 550px;
+    }
+
+    .form-box {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-box h1 {
+      text-align: center;
+      color: #1e3c72;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .form-box p {
+      text-align: center;
+      color: #555;
+      margin-bottom: 25px;
+      font-size: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #2c5364;
+      box-shadow: 0 0 8px rgba(44, 83, 100, 0.3);
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: normal;
+    }
+
+    .checkbox-group input {
+      width: auto;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #1e3c72;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #16305c;
+      transform: scale(1.02);
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+      display: block;
+    }
+
+    .success-message {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: green;
+    }
+
+    @media (max-width: 600px) {
+      .form-box {
+        padding: 20px;
+      }
+
+      .form-box h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="form-box">
+      <h1>College Tech Fest 2026</h1>
+      <p>Event Registration Form</p>
+
+      <form id="registrationForm">
+        <div class="input-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter your full name" />
+          <small class="error" id="nameError"></small>
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" />
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <div class="input-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number" />
+          <small class="error" id="phoneError"></small>
+        </div>
+
+        <div class="input-group">
+          <label for="college">College Name</label>
+          <input type="text" id="college" placeholder="Enter your college name" />
+          <small class="error" id="collegeError"></small>
+        </div>
+
+        <div class="input-group">
+          <label for="event">Select Event</label>
+          <select id="event">
+            <option value="">-- Choose an Event --</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Coding Contest">Coding Contest</option>
+            <option value="Robotics Challenge">Robotics Challenge</option>
+            <option value="Web Design Battle">Web Design Battle</option>
+            <option value="Quiz Competition">Quiz Competition</option>
+          </select>
+          <small class="error" id="eventError"></small>
+        </div>
+
+        <div class="input-group">
+          <label for="year">Year of Study</label>
+          <select id="year">
+            <option value="">-- Select Year --</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+          <small class="error" id="yearError"></small>
+        </div>
+
+        <div class="input-group checkbox-group">
+          <label>
+            <input type="checkbox" id="terms" />
+            I agree to the terms and conditions
+          </label>
+          <small class="error" id="termsError"></small>
+        </div>
+
+        <button type="submit">Register Now</button>
+      </form>
+
+      <div class="success-message" id="successMessage"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fullname = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const college = document.getElementById("college").value.trim();
+      const event = document.getElementById("event").value;
+      const year = document.getElementById("year").value;
+      const terms = document.getElementById("terms").checked;
+
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const phoneError = document.getElementById("phoneError");
+      const collegeError = document.getElementById("collegeError");
+      const eventError = document.getElementById("eventError");
+      const yearError = document.getElementById("yearError");
+      const termsError = document.getElementById("termsError");
+
+      nameError.textContent = "";
+      emailError.textContent = "";
+      phoneError.textContent = "";
+      collegeError.textContent = "";
+      eventError.textContent = "";
+      yearError.textContent = "";
+      termsError.textContent = "";
+      successMessage.textContent = "";
+
+      let isValid = true;
+
+      if (fullname === "") {
+        nameError.textContent = "Full name is required";
+        isValid = false;
+      }
+
+      if (email === "") {
+        emailError.textContent = "Email is required";
+        isValid = false;
+      } else if (!email.includes("@") || !email.includes(".")) {
+        emailError.textContent = "Enter a valid email";
+        isValid = false;
+      }
+
+      if (phone === "") {
+        phoneError.textContent = "Phone number is required";
+        isValid = false;
+      } else if (phone.length !== 10 || isNaN(phone)) {
+        phoneError.textContent = "Enter a valid 10-digit phone number";
+        isValid = false;
+      }
+
+      if (college === "") {
+        collegeError.textContent = "College name is required";
+        isValid = false;
+      }
+
+      if (event === "") {
+        eventError.textContent = "Please select an event";
+        isValid = false;
+      }
+
+      if (year === "") {
+        yearError.textContent = "Please select your year";
+        isValid = false;
+      }
+
+      if (!terms) {
+        termsError.textContent = "You must agree to the terms";
+        isValid = false;
+      }
+
+      if (isValid) {
+        successMessage.textContent = "Registration successful! Welcome to Tech Fest 2026 🎉";
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
